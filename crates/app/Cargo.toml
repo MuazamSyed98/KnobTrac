@@ -1,0 +1,39 @@
+[package]
+name = "knobtrac"
+description = "knobTrac runner: global media-key mode for the AIMOS knob (console, pre-UI)"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[features]
+# Type-check the Windows code on another OS: `cargo check -p knobtrac --features wincheck`.
+wincheck = []
+
+[dependencies]
+fontdue = "0.9"
+knobtrac-core = { path = "../core" }
+tiny-skia = "0.11"
+windows-sys = { version = "0.59", features = [
+  "Win32_Foundation",
+  "Win32_Graphics_Gdi",
+  "Win32_Security",
+  "Win32_Storage_FileSystem",
+  "Win32_System_Console",
+  "Win32_System_DataExchange",
+  "Win32_System_LibraryLoader",
+  "Win32_System_Memory",
+  "Win32_System_Performance",
+  "Win32_System_Registry",
+  "Win32_System_Threading",
+  "Win32_Devices_HumanInterfaceDevice",
+  "Win32_UI_HiDpi",
+  "Win32_UI_Input",
+  "Win32_UI_Input_KeyboardAndMouse",
+  "Win32_UI_Controls",
+  "Win32_UI_Controls_Dialogs",
+  "Win32_UI_Shell",
+  "Win32_UI_WindowsAndMessaging",
+] }

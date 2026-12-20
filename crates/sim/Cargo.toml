@@ -1,0 +1,12 @@
+[package]
+name = "knobtrac-sim"
+description = "Simulated knob for knobTrac: feeds fake reports through the real engine and prints a dry-run log"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[dependencies]
+knobtrac-core = { path = "../core" }

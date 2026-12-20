@@ -1,0 +1,8 @@
+/target
+*.tmp
+*.log
+# Personal hardware reports (contain this PC's device paths)
+knobtrac-diag-report.md
+# Local scratch
+/Claude outputs/
+/preview/

@@ -1,0 +1,35 @@
+name: Release
+
+# Push a tag like v0.1.0 to build the Windows executables and publish them on a GitHub release.
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+      - name: Test
+        run: cargo test --workspace
+      - name: Build
+        run: cargo build --release -p knobtrac -p knobtrac-diag
+      - name: Package
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force dist | Out-Null
+          Copy-Item target/release/knobtrac.exe dist/
+          Copy-Item target/release/knobtrac-diag.exe dist/
+          Copy-Item README.md, LICENSE dist/
+          Compress-Archive -Path dist/* -DestinationPath "knobTrac-${{ github.ref_name }}-windows-x64.zip"
+      - uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            knobTrac-${{ github.ref_name }}-windows-x64.zip
+            target/release/knobtrac.exe
+          generate_release_notes: true
